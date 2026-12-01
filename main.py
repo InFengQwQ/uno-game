@@ -75,17 +75,17 @@ class UnoGame:
             Button(
                 pygame.Rect(W * 13/32, H * 3/8, W * 3/16, H * 1/12),
                 resources.images['button']['square_color'],
-                cls.display_create, slice=True, text=lambda: "Create"
+                cls.display_create, text=lambda: "Create"
             ),
             Button(
                 pygame.Rect(W * 13/32, H * 1/2, W * 3/16, H * 1/12),
                 resources.images['button']['square_basic'],
-                cls.display_join, slice=True, text=lambda: "Join"
+                cls.display_join, text=lambda: "Join"
             ),
             Button(
                 pygame.Rect(W * 13/32, H * 5/8, W * 3/16, H * 1/12),
                 resources.images['button']['square_basic'],
-                lambda: None, slice=True, text=lambda: "Options"
+                lambda: None, text=lambda: "Options"
             )
         ])
 
@@ -136,17 +136,17 @@ class UnoGame:
                 Button(
                     pygame.Rect(W * 11/32, H * 9/16, W * 1/8, H * 1/12),
                     resources.images['button']['square_color'],
-                    join, slice=True, text=lambda: "OK"
+                    join, text=lambda: "OK"
                 ),
                 Button(
                     pygame.Rect(W * 11/32, H * 11/16, W * 1/8, H * 1/12),
                     resources.images['button']['square_line'],
-                    cls.display_menu, slice=True, text=lambda: "Back"
+                    cls.display_menu, text=lambda: "Back"
                 ),
                 Button(
                     pygame.Rect(W * 1/2, H * 11/16, W * 5/32, H * 1/12),
                     resources.images['button']['square_basic'],
-                    cls.display_join, slice=True, text=lambda: "Refresh"
+                    cls.display_join, text=lambda: "Refresh"
                 )
             ])
             if page < len(rooms):
@@ -155,7 +155,7 @@ class UnoGame:
                 Button.elements.append(Button(
                     pygame.Rect(W * 19/32, H * 29/48 - 16, 32, 32),
                     resources.images['button']['arrow_right'],
-                    next_page
+                    next_page, slice=False
                 ))
             if page > 1:
                 def prev_page():
@@ -163,7 +163,7 @@ class UnoGame:
                 Button.elements.append(Button(
                     pygame.Rect(W * 9/16 - 32, H * 29/48 - 16, 32, 32),
                     resources.images['button']['arrow_left'],
-                    prev_page
+                    prev_page, slice=False
                 ))
         else:
             clear()
@@ -182,12 +182,12 @@ class UnoGame:
                 Button(
                     pygame.Rect(W * 11/32, H * 11/16, W * 1/8, H * 1/12),
                     resources.images['button']['square_line'],
-                    cls.display_menu, slice=True, text=lambda: "Back"
+                    cls.display_menu, text=lambda: "Back"
                 ),
                 Button(
                     pygame.Rect(W * 1/2, H * 11/16, W * 5/32, H * 1/12),
                     resources.images['button']['square_basic'],
-                    cls.display_join, slice=True, text=lambda: "Refresh"
+                    cls.display_join, text=lambda: "Refresh"
                 )
             ])
 
@@ -231,12 +231,12 @@ class UnoGame:
             Button(
                 pygame.Rect(W * 11/32, H * 1/2, W * 3/32, H * 1/12),
                 resources.images['button']['square_line'],
-                cls.display_menu, slice=True, text=lambda: 'Back'
+                cls.display_menu, text=lambda: 'Back'
             ),
             Button(
                 pygame.Rect(W * 17/32, H * 5/8, W * 1/8, H * 1/12),
                 resources.images['button']['square_color'],
-                create, slice=True, text=lambda: "OK"
+                create, text=lambda: "OK"
             )
         ])
 
@@ -266,7 +266,7 @@ class UnoGame:
             Button(
                 pygame.Rect(W * 11/32, H * 3/4, W * 1/8, H * 1/12),
                 resources.images['button']['square_line'],
-                back, slice=True, text=lambda: "Back"
+                back, text=lambda: "Back"
             )
         ])
 
@@ -278,7 +278,7 @@ class UnoGame:
                 Button(
                     pygame.Rect(W * 17/32, H * 3/4, W * 1/8, H * 1/12),
                     resources.images['button']['square_color'],
-                    start, slice=True, text=lambda: "Start"
+                    start, text=lambda: "Start"
                 )
             ])
 
@@ -347,7 +347,7 @@ class UnoGame:
             Button(
                 pygame.Rect(W * 21/64, H * 7/8, W * 5/32, H * 1/12),
                 resources.images['button']['square_basic'],
-                draw if not reveal else idle, slice=True, text=lambda: (
+                draw if not reveal else idle, text=lambda: (
                     "Pass"
                     if mirror.to_draw < 0 and mirror.player.name == role.name
                     else "Draw"
@@ -356,7 +356,7 @@ class UnoGame:
             Button(
                 pygame.Rect(W * 33/64, H * 7/8, W * 5/32, H * 1/12),
                 resources.images['button']['square_color'],
-                play if not reveal else idle, slice=True, text=lambda: "Play"
+                play if not reveal else idle, text=lambda: "Play"
             )
         ])
 
@@ -366,7 +366,7 @@ class UnoGame:
         Button.elements.append(Button(
             pygame.Rect(W * 23/32, H * 11/12 - 16, 32, 32),
             resources.images['button']['arrow_right'],
-            next_card
+            next_card, slice=False
         ))
         @clamped_exec
         def prev_card():
@@ -374,7 +374,7 @@ class UnoGame:
         Button.elements.append(Button(
             pygame.Rect(W * 9/32 - 32, H * 11/12 - 16, 32, 32),
             resources.images['button']['arrow_left'],
-            prev_card
+            prev_card, slice=False
         ))
 
         d = W / (MAX_PLAYERS + 1)
@@ -384,7 +384,7 @@ class UnoGame:
         Button.elements.append(Button(
             pygame.Rect(d - w // 2, H * 1/24, d + w, H * 1/12),
             resources.images['button']['square_line'],
-            challenge, slice=True, text=lambda: (
+            challenge, text=lambda: (
                 "Challenge"
                 if mirror.is_able_to_challenge and mirror.player.name == role.name
                 else ""

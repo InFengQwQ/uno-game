@@ -234,6 +234,7 @@ class Stage(Element):
                     ),
                     Stage._card_images[f'{color}_empty'],
                     partial(action, color),
+                    slice=False
                 )
                 for i, color in enumerate(COLORS)
             ])
@@ -264,7 +265,7 @@ class Stage(Element):
                     H / 12
                 ),
                 image,
-                action, slice=True, text=lambda: "OK"
+                action, text=lambda: "OK"
             ))
 
             stripe = Stage.Stripe(
@@ -283,5 +284,5 @@ class Stage(Element):
             Button.elements.append(Button(
                 hand_rect,
                 stripe,
-                lambda: None
+                lambda: None, slice=False
             ))

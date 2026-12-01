@@ -317,15 +317,12 @@ class Button(Element):
         cls._text_font = text_font
         cls._click_sound = click_sound
 
-    @staticmethod
-    def idle() -> str: return ""
-
     def __init__(self,
         rect: pygame.Rect,
         image: pygame.Surface,
         action: Callable[..., None],
-        slice: bool = False,
-        text: Callable[[], str] = idle
+        slice: bool = True,
+        text: Callable[[], str] = lambda: ""
     ):
         super().__init__(rect=rect)
 
