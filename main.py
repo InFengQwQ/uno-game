@@ -6,7 +6,8 @@ import pygame
 from config import (
     W, H,
     RUN_INTERVAL, ROOM_RECV_INTERVAL,
-    ROOM_CAPACITY
+    ROOM_CAPACITY,
+    INITIAL_HAND_SIZE, MAX_PLAYERS
 )
 from resources import ResourceManager
 from ui import *
@@ -376,10 +377,12 @@ class UnoGame:
             prev_card
         ))
 
+        d = W / (MAX_PLAYERS + 1)
+        w = W / INITIAL_HAND_SIZE - 32
         def challenge():
             role.action(ActionType.CHALLENGE)
         Button.elements.append(Button(
-            pygame.Rect(W * 1/24, H * 1/24, W * 2/9, H * 1/12),
+            pygame.Rect(d - w // 2, H * 1/24, d + w, H * 1/12),
             resources.images['button']['square_line'],
             challenge, slice=True, text=lambda: (
                 "Challenge"

@@ -92,16 +92,14 @@ class Stage(Element):
 
             self._card_size = (rect.h - 32, rect.h - 32)
             self._back_surface = pygame.transform.scale(
-                Stage._card_images['back'],
-                self._card_size
+                Stage._card_images['back'], self._card_size
             )
             self._top = top
 
         @property
         def _face_surface(self) -> pygame.Surface:
             return pygame.transform.scale(
-                Stage._card_images[f'{self._top.color}_empty'],
-                self._card_size
+                Stage._card_images[f'{self._top.color}_empty'], self._card_size
             )
 
         def draw(self):
@@ -139,16 +137,14 @@ class Stage(Element):
 
             self._card_size = (rect.h, rect.h)
             self._back_surface = pygame.transform.scale(
-                Stage._card_images['back'],
-                self._card_size
+                Stage._card_images['back'], self._card_size
             )
             self._top = top
 
         @property
         def _face_surface(self) -> pygame.Surface:
             return pygame.transform.scale(
-                Stage._card_images[self._top.id],
-                self._card_size
+                Stage._card_images[self._top.id], self._card_size
             )
 
         def draw(self):
@@ -175,7 +171,6 @@ class Stage(Element):
             w, hw = self._card_size
             n = len(self._hand)
 
-            # 归一化
             def u(i: float):
                 assert 0 <= i <= n - 1
                 if i > 0:
@@ -183,7 +178,7 @@ class Stage(Element):
                 else:
                     return 0
             def f(u: float):
-                k = 1 # 幅度
+                k = 1
                 return math.tanh(k * u) / math.tanh(k)
 
             t = w * n * .5
@@ -203,7 +198,6 @@ class Stage(Element):
                 self.blit(card_surface, card_rect)
     
                 if i == s:
-                    # 高亮
                     self.blit(
                         pygame.mask.from_surface(
                             card_surface
