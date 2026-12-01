@@ -47,7 +47,10 @@ class RoomInfo:
 
     def to_dict(self) -> InfoDict:
         """Convert to a info dictionary."""
-        return self.__dict__
+        return dict(
+            vars(self),
+            status=RoomStatus(self.status)
+        )
 
     @classmethod
     def from_dict(cls, value: InfoDict) -> 'RoomInfo':
@@ -56,12 +59,7 @@ class RoomInfo:
         Args:
             value: Info dictionary.
         """
-        return RoomInfo(
-            value['port'],
-            value['name'],
-            value['players'],
-            RoomStatus(value['status'])
-        )
+        return RoomInfo(**value)
 
 
 class Room:
@@ -104,7 +102,10 @@ class Room:
 
     def broadcast(self):
         """Broadcast room information to the multicast group."""
-        info = {k: v for k, v in vars(self).items() if k != 'password'}
+        info = RoomInfo(**{
+            k: v for k, v in vars(self).items()
+            if k in RoomInfo.__dataclass_fields__
+        }).to_dict()
         data = to_bytes(info)
         with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
             sock.setsockopt(socket.IPPROTO_IP, socket.IP_MULTICAST_TTL, 1)

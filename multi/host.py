@@ -362,7 +362,8 @@ class Host:
                         if game.is_able_to_challenge:
                             assert game.target_player
 
-                            reply['hand'] = [vars(card)
+                            reply['hand'] = [
+                                CardInfo(**card.__dict__).to_dict()
                                 for card in game.target_player.hand
                             ]
 

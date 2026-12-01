@@ -27,7 +27,11 @@ class CardInfo(Card):
 
     def to_dict(self) -> InfoDict:
         """Convert to a info dictionary."""
-        return self.__dict__
+        return dict(
+            vars(self),
+            color=CardColor(self.color),
+            sort=CardSort(self.sort)
+        )
 
     @classmethod
     def from_dict(cls, value: InfoDict) -> 'CardInfo':
@@ -36,10 +40,7 @@ class CardInfo(Card):
         Args:
             value: Info dictionary.
         """
-        return CardInfo(
-            CardColor(value['color']), CardSort(value['sort']),
-            value['value']
-        )
+        return CardInfo(**value)
 
 class PlayerInfo(Player):
     """Player carried by messages.
@@ -65,10 +66,8 @@ class PlayerInfo(Player):
     def to_dict(self) -> InfoDict:
         """Convert to a info dictionary."""
         return {
-            'uno': self.uno,
-            'name': self.name,
-            'score': self.score,
-            'size': self.size
+            k.lstrip('_'): v
+            for k, v in vars(self).items()
         }
 
     @classmethod
@@ -180,10 +179,10 @@ class Mirror:
                 player.score, player.size
             ),
             [
-                CardInfo.from_dict(card.__dict__)
+                CardInfo(**vars(card))
                 for card in target.hand
             ],
-            CardInfo.from_dict(game.deck.top.__dict__),
+            CardInfo(**vars(game.deck.top)),
             game.to_draw,
             game.reverse,
             game.is_able_to_challenge,
