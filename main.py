@@ -43,7 +43,10 @@ Message.init(
 Stage.init(
     name_font=resources.fonts['name'],
     size_font=resources.fonts['size'],
-    card_images=resources.images['cards']
+    card_images=resources.images['cards'],
+    extra_images={
+        'arrow_down': resources.images['icon']['arrow_down']
+    }
 )
 
 
@@ -57,12 +60,12 @@ class UnoGame:
 
         scene.blit(pygame.transform.scale(
             resources.images['info']['cards_text'],
-            (64, 64)), (10, 10)
-        )
+            (64, 64)
+        ), (10, 10))
         scene.blit(pygame.transform.scale(
             resources.images['info']['players_2_10'],
-            (64, 64)), (84, 10)
-        )
+            (64, 64)
+        ), (84, 10))
 
         Column.elements.extend([
             Column(
@@ -347,8 +350,8 @@ class UnoGame:
             Button(
                 pygame.Rect(W * 21/64, H * 7/8, W * 5/32, H * 1/12),
                 resources.images['button']['square_basic'],
-                draw if not reveal else idle, text=lambda: (
-                    "Pass"
+                draw if not reveal else idle, text=(
+                    lambda: "Pass"
                     if mirror.to_draw < 0 and mirror.player.name == role.name
                     else "Draw"
                 )
@@ -384,8 +387,8 @@ class UnoGame:
         Button.elements.append(Button(
             pygame.Rect(d - w // 2, H * 1/24, d + w, H * 1/12),
             resources.images['button']['square_line'],
-            challenge, text=lambda: (
-                "Challenge"
+            challenge, text=(
+                lambda: "Challenge"
                 if mirror.is_able_to_challenge and mirror.player.name == role.name
                 else ""
             )

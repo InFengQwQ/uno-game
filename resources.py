@@ -63,6 +63,9 @@ class ResourceManager:
         }
 
         self.images: dict[str, dict[str, pygame.Surface]] = {
+            'icon': {
+                'arrow_down': _load_image('images/icon/arrow_down.svg'),
+            },
             'info': {
                 'cards_text': _load_image('images/info/cards_text.svg'),
                 'players_2_10': _load_image('images/info/players_2_10.svg'),

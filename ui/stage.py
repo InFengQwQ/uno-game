@@ -40,11 +40,13 @@ class Stage(Element):
     def init(cls,
         name_font: pygame.font.Font,
         size_font: pygame.font.Font,
-        card_images: dict[str, pygame.Surface]
+        card_images: dict[str, pygame.Surface],
+        extra_images: dict[str, pygame.Surface]
     ):
         cls._name_font = name_font
         cls._size_font = size_font
         cls._card_images = card_images
+        cls._extra_images = extra_images
 
     def __init__(self,
         players: Sequence[Player],
@@ -77,6 +79,10 @@ class Stage(Element):
         self.blit(self.roster, self._roster_rect)
         self.blit(self.pile, self._pile_rect)
         self.blit(self.stripe, self._stripe_rect)
+
+        self.blit(pygame.transform.scale(
+            Stage._extra_images['arrow_down'], (19, 13)
+        ), ((self._stripe_rect.w - 19)/2, self._stripe_rect.y - 13))
 
     class Roster(pygame.Surface):
         def __init__(self,
