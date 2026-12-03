@@ -293,8 +293,6 @@ class UnoGame:
 
         assert (mirror := role.mirror)
 
-        clear()
-
         def clamped_exec(func: Callable[..., None]) -> Callable[..., None]:
             @wraps(func)
             def wrapper():
@@ -303,6 +301,28 @@ class UnoGame:
                 return func()
 
             return wrapper
+
+        clear()
+
+        name_font = resources.fonts['name']
+        name_surface = name_font.render(
+            f"You: {role.name}", True,
+            pygame.Color('black')
+        )
+        name_rect = name_surface.get_rect(bottomleft=
+           (10, H - 10)
+        )
+        scene.blit(name_surface, name_rect)
+        if mirror.player.name == role.name:
+            hint_font = resources.fonts['name']
+            hint_surface = hint_font.render(
+                "Your Turn!", True,
+                pygame.Color('red')
+            )
+            hint_rect = hint_surface.get_rect(bottomleft=
+            (10, name_rect.y - 10)
+            )
+            scene.blit(hint_surface, hint_rect)
 
         hand = mirror.hand if not reveal else []
         Stage.elements.append(Stage(

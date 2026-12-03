@@ -17,7 +17,7 @@ from uno import (
 
 from .constants import (
     HIGHLIGHT, TRANSPARENT,
-    TEXT_COLOR
+    TEXT_COLOR, HINT_COLOR
 )
 from .element import *
 
@@ -127,7 +127,8 @@ class Stage(Element):
                     self.blit(size_surface, size_rect)
 
                 name_surface = Stage._name_font.render(
-                    player.name, True, TEXT_COLOR
+                    player.name, True,
+                    HINT_COLOR if player == self._player else TEXT_COLOR
                 )
                 name_rect = name_surface.get_rect(midtop=(
                     d * (i + 1), h + 8

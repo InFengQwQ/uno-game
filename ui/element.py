@@ -15,7 +15,8 @@ from config import (
 
 from .constants import (
     HIGHLIGHT, TRANSPARENT,
-    TEXT_COLOR, HINT_COLOR
+    TAG_COLOR, CONTENT_COLOR, TEXT_COLOR, HINT_COLOR,
+    MESSAGE_COLOR,
 )
 from .utils import slice_scale
 
@@ -137,7 +138,8 @@ class Column(Element):
 
         if self._tag:
             tag_surface = self._tag_font.render(
-                self._tag, True, TEXT_COLOR
+                self._tag, True,
+                TAG_COLOR
             )
             tag_rect = tag_surface.get_rect(center=(
                 self.get_width()/2, self.get_head()/2
@@ -149,7 +151,8 @@ class Column(Element):
         for line, content in enumerate(self._contents):
             if content:
                 content_surface = self._content_font.render(
-                    content, True, TEXT_COLOR
+                    content, True,
+                    CONTENT_COLOR
                 )
                 content_rect = content_surface.get_rect(topleft=(
                     16, self.get_head()+16 + line * H * 1/20
@@ -266,7 +269,8 @@ class Input(Element):
 
         if self.text:
             ink_surface = self._ink_font.render(
-                self.text, True, TEXT_COLOR
+                self.text, True,
+                TEXT_COLOR
             )
             ink_rect = ink_surface.get_rect(
                 midright=self._inkarea.get_rect().midright
@@ -274,7 +278,8 @@ class Input(Element):
             self._inkarea.blit(ink_surface, ink_rect)
         else:
             hint_surface = self._hint_font.render(
-                self.hint, True, HINT_COLOR
+                self.hint, True,
+                HINT_COLOR
             )
             hint_rect = hint_surface.get_rect(
                 center=self._inkarea.get_rect().center
@@ -369,7 +374,8 @@ class Button(Element):
         text = self.text()
         if text:
             text_surface = self._text_font.render(
-                text, True, TEXT_COLOR
+                text, True,
+                TEXT_COLOR
             )
             text_rect = text_surface.get_rect(
                 center=self._surface.get_rect().center
@@ -413,7 +419,7 @@ class Message(Element):
 
         self.blit(slice_scale(self._box_image, rect.size), (0, 0))
         message_surface = self._message_font.render(
-            str(message), True, TEXT_COLOR
+            str(message), True, MESSAGE_COLOR
         )
         message_rect = message_surface.get_rect(midleft=(
             MESSAGE_TEXT_LEFT_MARGIN, rect.h / 2
